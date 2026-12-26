@@ -4290,6 +4290,21 @@ html {
   }
 }
 
+
+/* count funtion */
+.sa-visit-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0d0d0d;
+  color: #8a8a8a;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #222222;
+  opacity: 0.35;
+}
+
   </style>
 </head>
 <body>
@@ -4879,8 +4894,10 @@ html {
       </a>
     </div>
 
-  </div>
-  
+  </div> <br>
+  <div id="sa-admin-visit" class="sa-visit-box" aria-hidden="true">
+  visit <span id="saVisitCount">0</span>
+</div>
   <div class="footer-bottom">
     <p>&copy; 2026 Developed By Home Artist (0781227941). </p>
   </div>
@@ -5284,6 +5301,54 @@ function haCopyAcc(accountNumber, btnElement) {
     });
 }
 
+
+// Auto unique visitor counter (No login required)
+(function () {
+  const countEl = document.getElementById("saVisitCount");
+  const COUNTER_URL =
+    "https://script.google.com/macros/s/AKfycbztnkGGG_XmgwCYmz4eTGWE3-xg9fjeJS_ESrDhev3ra7bvraXR6Am_t2e9xtUaIFwO/exec";
+
+  const VISITOR_KEY = "sa_unique_visitor_id";
+  const CACHE_KEY = "sa_visit_total_cache";
+
+  function renderCount(val) {
+    const num = Number(val);
+    if (!Number.isNaN(num)) {
+      if (countEl) countEl.textContent = String(num);
+      localStorage.setItem(CACHE_KEY, String(num));
+    }
+  }
+
+  // 1. Cached count එක ඉක්මනටම පෙන්වන්න
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached !== null) renderCount(cached);
+
+  // 2. Browser එකට unique visitor ID එකක් හදාගන්න (නැත්නම් විතරක්)
+  let visitorId = localStorage.getItem(VISITOR_KEY);
+  if (!visitorId) {
+    visitorId =
+      "v_" +
+      Date.now().toString(36) +
+      "_" +
+      Math.random().toString(36).slice(2, 10);
+    localStorage.setItem(VISITOR_KEY, visitorId);
+  }
+
+  // 3. Page එක open කරපු ගමන් Apps Script එකට POST කරන්න
+  fetch(COUNTER_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ userKey: visitorId }),
+    cache: "no-store",
+  })
+    .then((r) => r.json())
+    .then((data) => {
+      if (data && typeof data.count === "number") {
+        renderCount(data.count);
+      }
+    })
+    .catch((err) => console.error("Counter error:", err));
+})();
 
 
  </script>
