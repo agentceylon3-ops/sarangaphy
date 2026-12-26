@@ -6,7 +6,7 @@
   <!-- AOS CSS Link -->
 <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
   <title>Physics with Saranga | sir</title>
-  <meta name="color-scheme" content="light dark">
+ <meta name="color-scheme" content="dark light">
  
   <!-- Google Font (Sinhala and English) -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
@@ -23,10 +23,17 @@ body{
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark light; /* Site එක dark-only නම්: dark; */
 }
-@media (prefers-color-scheme: dark){
-  :root { --bg:#121212; --text:#e8e8e8; }
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #0a0a0a; /* ඔයාගේ dark background එක */
+    color: #ffffff;
+  }
+  .btn-primary {
+    background-color: #f5b700; /* ඔයාට ඕනේ Gold/Orange color එක */
+    color: #000000;
+  }
 }
 
 /* Hero Section (Full Screen) */
