@@ -23,25 +23,7 @@ body{
     background-color: black;
 }
 
-:root {
-  color-scheme: dark light;
-  --brand-accent: #ff7300;
-}
 
-/* Force-Dark වෙන එක නවත්වන්න සහ Dark Mode එකේදි Gold කරන්න */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --brand-accent: #ffd700 !important;
-  }
-
-  /* ඔයාගේ #ff7300 තියෙන classes වලට කෙළින්ම මෙහෙමත් දාලා බලන්න */
-  .btn-primary,
-  .highlight-text {
-    color-scheme: dark;
-    forced-color-adjust: none; /* Browser එකෙන් color එක අනවශ්‍ය විදියට වෙනස් කරන එක නවත්වනවා */
-  }
-}
 
 /* Hero Section (Full Screen) */
 .hero-section {
@@ -192,13 +174,14 @@ body{
 }
 
 .btn-primary {
-  background-color: #ff7300;
-  color: #ffffff;
+  background-image: linear-gradient(#ff7300, #ff7300);
+  color: #000000;
   border: 2px solid #ff7300;
 }
 
 .btn-primary:hover {
-  background-color: #e06500;
+  background-image: linear-gradient(#ff7300, #ff7300);
+  
 }
 
 .btn-outline {
