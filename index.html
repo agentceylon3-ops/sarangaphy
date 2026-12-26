@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
   <title>Physics with Saranga | sir</title>
  <meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
  
   <!-- Google Font (Sinhala and English) -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
@@ -23,16 +24,22 @@ body{
 }
 
 :root {
-  color-scheme: dark light; /* Site එක dark-only නම්: dark; */
+  color-scheme: dark light;
+  --brand-accent: #ff7300;
 }
+
+/* Force-Dark වෙන එක නවත්වන්න සහ Dark Mode එකේදි Gold කරන්න */
 @media (prefers-color-scheme: dark) {
-  body {
-    background-color: #0a0a0a; /* ඔයාගේ dark background එක */
-    color: #ffffff;
+  :root {
+    color-scheme: dark;
+    --brand-accent: #ffd700 !important;
   }
-  .btn-primary {
-    background-color: #f5b700; /* ඔයාට ඕනේ Gold/Orange color එක */
-    color: #000000;
+
+  /* ඔයාගේ #ff7300 තියෙන classes වලට කෙළින්ම මෙහෙමත් දාලා බලන්න */
+  .btn-primary,
+  .highlight-text {
+    color-scheme: dark;
+    forced-color-adjust: none; /* Browser එකෙන් color එක අනවශ්‍ය විදියට වෙනස් කරන එක නවත්වනවා */
   }
 }
 
